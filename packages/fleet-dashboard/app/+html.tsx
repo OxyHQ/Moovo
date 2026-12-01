@@ -39,7 +39,7 @@ export default function Root({ children }: PropsWithChildren) {
           property="og:description"
           content="Moovo Hub — manage your delivery fleet, companies, and jobs."
         />
-        <meta property="og:image" content="/og-image.png" />
+        <meta property="og:image" content="https://moovo.now/social-cover.jpg?v=f778f86c55" />
 
         {/* Twitter Card Meta Tags */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -49,7 +49,7 @@ export default function Root({ children }: PropsWithChildren) {
           property="twitter:description"
           content="Moovo Hub — manage your delivery fleet, companies, and jobs."
         />
-        <meta property="twitter:image" content="/og-image.png" />
+        <meta property="twitter:image" content="https://moovo.now/social-cover.jpg?v=f778f86c55" />
 
         {/* Theme color for mobile browsers */}
         <meta name="theme-color" content="#040711" />
