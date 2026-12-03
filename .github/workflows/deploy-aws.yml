@@ -384,14 +384,17 @@ jobs:
           LIVE_TD=$(aws ecs describe-services --cluster "$CLUSTER" --services "$APP" --query 'services[0].taskDefinition' --output text)
           NET=$(aws ecs describe-services --cluster "$CLUSTER" --services "$APP" --query 'services[0].networkConfiguration' --output json)
           CONTAINER=$(aws ecs describe-task-definition --task-definition "$LIVE_TD" --query 'taskDefinition.containerDefinitions[0].name' --output text)
-          # A revision of the live definition with only the image swapped for
-          # the digest just pushed. The live definition pins its image by
+          # A revision of the live definition with the image swapped for the
+          # digest just pushed, and FRONTEND_URL (which no code reads) dropped. The live definition pins its image by
           # digest, so `--force-new-deployment` alone restarted the OLD image
           # and reported success.
           RENDERED="$RUNNER_TEMP/task-definition.json"
           aws ecs describe-task-definition --task-definition "$LIVE_TD" --query taskDefinition --output json \
             | jq --arg container "$CONTAINER" --arg image "$IMAGE_URI" '
-                .containerDefinitions |= map(if .name == $container then .image = $image else . end)
+                .containerDefinitions |= map(if .name == $container then
+                    .image = $image
+                    | if has("environment") then .environment |= map(select(.name != "FRONTEND_URL")) else . end
+                  else . end)
                 | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities,
                       .registeredAt, .registeredBy, .deregisteredAt)' > "$RENDERED"
           TD=$(aws ecs register-task-definition --cli-input-json "file://$RENDERED" \
