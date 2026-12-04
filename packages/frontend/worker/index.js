@@ -1,14 +1,11 @@
 /**
- * Cloudflare Pages Worker -- SPA routing with proper MIME-type handling.
+ * Cloudflare Pages Worker -- app routes, real 404s and MIME-type handling.
  *
- * Cloudflare Pages' asset pipeline (env.ASSETS.fetch) returns index.html for
- * any path that doesn't match a static file, regardless of _redirects settings.
- * This causes browsers to reject stale hashed CSS/JS URLs because the response
- * has text/html MIME type instead of the expected type.
- *
- * This worker intercepts asset responses and returns a proper 404 when the
- * platform returns HTML for a URL with a static-asset file extension.
+ * The export has a `404.html`, so the asset pipeline (env.ASSETS.fetch) answers
+ * any path that is not a file with that page and a 404. The app's own screens
+ * are not files: for those this worker serves the shell (see `seo.js`).
  */
+import { isAppRoute, renderAppDocument } from './seo';
 
 const STATIC_EXTENSIONS = new Set([
   '.css',
@@ -51,16 +48,29 @@ export default {
     const pathname = url.pathname;
     const extension = getExtension(pathname);
 
+    if (isAppRoute(pathname)) {
+      // `/` is where the asset server keeps index.html. No request headers are
+      // forwarded: a 304 would revive a copy without what is added here.
+      const shell = await env.ASSETS.fetch(
+        new Request(new URL('/', url), { method: request.method }),
+      );
+      return shell.status === 200 ? renderAppDocument(shell, url) : shell;
+    }
+
     // Try the asset pipeline first.
     const assetResponse = await env.ASSETS.fetch(request);
     const contentType = assetResponse.headers.get('content-type') || '';
 
-    // Detect when the platform returns an HTML fallback for a static-asset URL.
-    // If the URL has a known static extension but the response is HTML, the
-    // actual file doesn't exist (e.g., stale hashed bundle from a previous
-    // deploy). Return a clean 404 instead of HTML with the wrong MIME type.
+    // A URL with a static-asset extension that got HTML back is a missing file
+    // (e.g., stale hashed bundle from a previous deploy). Return a plain 404
+    // instead of HTML with the wrong MIME type.
     if (STATIC_EXTENSIONS.has(extension) && contentType.includes('text/html')) {
       return new Response('Not Found', { status: 404 });
+    }
+
+    // Pages also serves 404.html by name, with a 200.
+    if (pathname === '/404') {
+      return new Response(assetResponse.body, { status: 404, headers: assetResponse.headers });
     }
 
     // For existing static assets under /_expo/static/, set immutable caching
@@ -74,8 +84,7 @@ export default {
       });
     }
 
-    // For non-asset paths (SPA navigation routes), the platform's index.html
-    // fallback is correct behavior. Return the response as-is.
+    // Other files as they are, and `404.html` with its 404 for unknown paths.
     return assetResponse;
   },
 };

@@ -8,13 +8,11 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "generate-sitemap": "bun scripts/generate-sitemap.ts",
-    "prebuild": "bun run generate-sitemap",
     "build": "bun x expo export --platform web && oxy-web-pwa dist && bun run build:edge",
     "build:production": "NODE_ENV=production bun x expo export --platform web --clear && oxy-web-pwa dist && bun run build:edge",
     "build:android": "eas build --platform android",
     "build:ios": "eas build --platform ios",
-    "build:edge": "bun build worker/index.js --target=browser --format=esm --outfile=dist/_worker.js"
+    "build:edge": "bun test ./worker && bun build worker/index.js --target=browser --format=esm --outfile=dist/_worker.js"
   },
   "dependencies": {
     "@expo/app-integrity": "~58.0.2",
@@ -103,6 +101,7 @@
     "zustand-persist": "^0.4.0"
   },
   "devDependencies": {
+    "@expo/router-server": "~58.0.21",
     "@tailwindcss/postcss": "4.2.2",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.2.3",

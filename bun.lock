@@ -392,6 +392,7 @@
         "zustand-persist": "^0.4.0",
       },
       "devDependencies": {
+        "@expo/router-server": "~58.0.21",
         "@tailwindcss/postcss": "4.2.2",
         "@types/react": "~19.3.0",
         "@types/react-dom": "~19.2.3",

@@ -1,0 +1,16 @@
+# Moovo
+
+> Moovo is a courier and transport platform by Oxy. Send a package, food, or a whole move, carried by Moovo's own couriers or handed to an external provider.
+
+A sender chooses what to move (package, food or move), sets the pickup and dropoff points, gets quotes and books one. A quote is either fulfilled by a Moovo courier or by an external delivery partner. There is no separate Moovo account: sign-in uses an Oxy account.
+
+## Apps
+
+- [Moovo](https://moovo.now/): the customer app, to book a send and follow deliveries
+- [Moovo Go](https://go.moovo.now/): the courier app, with job offers, vehicles, pickup and dropoff
+- [Moovo Hub](https://hub.moovo.now/): the fleet console, with dispatch, fleet, companies, members and stats
+- [Moovo Tracker](https://tracker.moovo.now/): parcel tracking by tracking number, without signing in
+
+## Developers
+
+- [Source code](https://github.com/OxyHQ/Moovo): the apps, the API and the shared packages
