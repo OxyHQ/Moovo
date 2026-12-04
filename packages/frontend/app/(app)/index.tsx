@@ -13,6 +13,7 @@ import { RouteSummary } from '@/components/transport/RouteSummary';
 import { useTheme } from '@oxy.so/bloom/theme';
 import { useMyShipments } from '@/lib/hooks/use-shipments';
 import { useMyJobs } from '@/lib/hooks/use-jobs';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/seo/home';
 import { SHIPMENT_TYPES, SHIPMENT_TYPE_ORDER } from '@/lib/shipment-type';
 import type { Shipment, JobSummary, ShipmentType } from '@moovo/shared-types';
 
@@ -208,8 +209,8 @@ export default function HomeScreen() {
 
   const head = (
     <Head>
-      <title>Moovo</title>
-      <meta name="description" content="Moovo — send packages, food and moves." />
+      <title>{HOME_TITLE}</title>
+      <meta name="description" content={HOME_DESCRIPTION} />
     </Head>
   );
 

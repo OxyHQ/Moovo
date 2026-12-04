@@ -1,22 +1,25 @@
-# Moovo by Oxy - Robots.txt
+# Moovo by Oxy
 
-# Google, Bing, and major search engines
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: Slurp
-User-agent: DuckDuckBot
+User-agent: *
 Allow: /
-Disallow: /settings/
-Disallow: /reset-password
-Disallow: /forgot-password
-Crawl-delay: 0
+Disallow: /settings
+Disallow: /send
+Disallow: /orders
+Disallow: /notifications
+Disallow: /jobs/
+Disallow: /shipments/
 
-# Public, indexable entry points
-Allow: /
-Allow: /login
-Allow: /register
+# Training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
 
-# Block aggressive scraping bots
+# SEO scrapers
 User-agent: AhrefsBot
 User-agent: SemrushBot
 User-agent: MJ12bot
@@ -24,14 +27,4 @@ User-agent: DotBot
 User-agent: BLEXBot
 Disallow: /
 
-# All other bots
-User-agent: *
-Allow: /
-Disallow: /settings/
-Disallow: /reset-password
-Disallow: /forgot-password
-
-# Sitemaps
 Sitemap: https://moovo.now/sitemap.xml
-
-# Host: https://moovo.now

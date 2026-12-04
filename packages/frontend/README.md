@@ -45,6 +45,14 @@ bun run android
 Configured in `lib/config.ts` (respects `EXPO_PUBLIC_API_URL`). Production API:
 `https://api.moovo.now`.
 
+## Search engines
+
+The export is one `index.html`, so `worker/` decides what each path answers:
+app routes (read from `app/`) get the shell, and only `/` is indexable, with its
+head and pre-mount body in `worker/seo.js`. Everything else is `public/404.html`
+with a 404. `robots.txt`, `llms.txt` and `sitemap.xml` are files in `public/`;
+update the sitemap's `lastmod` when the home page copy changes.
+
 ## Build
 
 ```bash
