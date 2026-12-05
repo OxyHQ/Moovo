@@ -54,6 +54,10 @@ const HOME_HEAD = `
     <meta name="twitter:description" content="${HOME_DESCRIPTION}" />
     <script type="application/ld+json">${JSON_LD}</script>`;
 
+/** Hides the prerendered SEO markup for JS-enabled browsers while keeping it
+ * visible for crawlers and no-JS clients. Placed in <head> before <body>. */
+const SEO_PRERENDER_HIDE = `<style id="seo-prerender-hide">#landing{display:none!important}</style><noscript><style>#landing{display:block!important}</style></noscript>`;
+
 /** Shown until the app mounts and replaces the root element's children. */
 const HOME_BODY = `
 <main id="landing">
@@ -98,7 +102,9 @@ export function renderAppDocument(shell, url) {
       .on('meta[property="og:title"]', {
         element: (meta) => meta.setAttribute('content', HOME_TITLE),
       })
-      .on('head', { element: (head) => head.append(HOME_HEAD, { html: true }) })
+      .on('head', {
+        element: (head) => head.append(HOME_HEAD + SEO_PRERENDER_HIDE, { html: true }),
+      })
       .on('#root', { element: (root) => root.setInnerContent(HOME_BODY, { html: true }) });
   } else {
     headers.set('x-robots-tag', 'noindex');

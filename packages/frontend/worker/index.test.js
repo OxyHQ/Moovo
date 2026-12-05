@@ -64,6 +64,21 @@ describe('home', () => {
       .replace(/<[^>]+>/g, ' ');
     expect(visible.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(150);
   });
+
+  test('hides prerendered SEO markup for JS-enabled browsers, keeps it for no-JS', async () => {
+    const { body } = await get('/');
+    // The hide style must be present and appear before <body>
+    const headIdx = body.indexOf('<head>');
+    const bodyIdx = body.indexOf('<body');
+    const styleIdx = body.indexOf('seo-prerender-hide');
+    expect(styleIdx).toBeGreaterThan(headIdx);
+    expect(styleIdx).toBeLessThan(bodyIdx);
+    expect(body).toContain('seo-prerender-hide');
+    expect(body).toContain('display:none!important');
+    // noscript override keeps prerender visible without JS
+    expect(body).toContain('<noscript>');
+    expect(body).toContain('#landing{display:block!important}');
+  });
 });
 
 describe('routes', () => {
