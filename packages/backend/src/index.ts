@@ -13,6 +13,7 @@ import { isAbortError, isFatalError, isTransientNetworkError } from './lib/error
 
 // Routes
 import healthRouter from './routes/health.js';
+import robotsRouter from './routes/robots.js';
 import authRouter from './routes/auth.js';
 import feedbackRouter from './routes/feedback.js';
 import notificationsRouter from './routes/notifications.js';
@@ -114,6 +115,9 @@ const appCors = createOxyCors({
   ],
 });
 app.use((req, res, next) => (req.path.startsWith('/api/v1/') ? next() : appCors(req, res, next)));
+
+// Ahead of the rate limiter: a crawler answered 429 for robots.txt stops crawling.
+app.use(robotsRouter);
 
 /**
  * CrowdSource decisions — MOUNTED BEFORE THE JSON PARSER, DELIBERATELY.
