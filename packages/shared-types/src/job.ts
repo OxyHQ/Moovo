@@ -35,13 +35,7 @@ import type { PriceBreakdown, DisplayPriceBreakdown } from './quote';
  * offer-gated, see {@link JobOffer}).
  */
 export type JobStatus =
-  | 'requested'
-  | 'offered'
-  | 'accepted'
-  | 'picked_up'
-  | 'in_transit'
-  | 'delivered'
-  | 'cancelled';
+  'requested' | 'offered' | 'accepted' | 'picked_up' | 'in_transit' | 'delivered' | 'cancelled';
 
 /** Who fulfils a job: a Moovo courier or an external provider. */
 export type FulfillmentType = 'moovo_courier' | 'external_provider';
