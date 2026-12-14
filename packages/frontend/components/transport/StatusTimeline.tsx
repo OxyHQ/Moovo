@@ -30,7 +30,7 @@ function stepIndex(status: JobStatus): number {
     return 0;
   }
   const idx = STEPS.findIndex((s) => s.status === status);
-  return idx >= 0 ? idx : 0;
+  return Math.max(idx, 0);
 }
 
 /** Format an ISO time as a short local time string. */

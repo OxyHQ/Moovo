@@ -22,13 +22,7 @@ import type { Timestamps } from './common';
  * terminal exits. Allowed transitions are enforced server-side.
  */
 export type OrderStatus =
-  | 'pending_payment'
-  | 'paid'
-  | 'processing'
-  | 'shipped'
-  | 'delivered'
-  | 'cancelled'
-  | 'refunded';
+  'pending_payment' | 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
 
 /** Payment state + provider reference for an order. */
 export interface PaymentInfo {
@@ -115,8 +109,7 @@ export interface AddressSnapshot {
  * carries a `Seller`, a store order carries a `MerchantSummary`.
  */
 export type OrderSellerMini =
-  | { type: 'user'; seller: Seller }
-  | { type: 'store'; store: MerchantSummary };
+  { type: 'user'; seller: Seller } | { type: 'store'; store: MerchantSummary };
 
 /** A single entry in an order's status history (audit trail of transitions). */
 export interface OrderStatusEvent {

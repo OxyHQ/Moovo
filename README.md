@@ -60,7 +60,7 @@ bun run dev:backend
 bun run dev:frontend
 ```
 
-Bun 1.4.3. Use `bun` and `bunx`, never npm, yarn or npx.
+Bun 1.4.5. Use `bun` and `bunx`, never npm, yarn or npx.
 
 <details>
 <summary><b>All the commands</b></summary>
@@ -80,6 +80,9 @@ bun run build:hub        # Expo web export for Moovo Hub
 bun run lint             # Biome: format + lint check, whole repo
 bun run lint:fix         # apply Biome's safe fixes and formatting
 bun run format           # format only
+bun run typecheck        # contracts, SDK and API
+bun run test             # SDK and API suites (API under vitest and Bun)
+bun run check            # what CI runs, never writes files
 
 bun run --filter @moovo/backend test        # Vitest
 bun run --filter @moovo/backend typecheck   # tsc --noEmit

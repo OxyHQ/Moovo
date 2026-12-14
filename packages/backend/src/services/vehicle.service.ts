@@ -28,8 +28,7 @@ import { forbidden, notFound } from '../lib/errors/error-codes.js';
 
 /** Identifies which owner a vehicle operation is scoped to. */
 export type VehicleOwner =
-  | { ownerType: 'courier'; courierOxyUserId: string }
-  | { ownerType: 'company'; companyId: string };
+  { ownerType: 'courier'; courierOxyUserId: string } | { ownerType: 'company'; companyId: string };
 
 /** Editable vehicle fields (capability is always recomputed from `type`). */
 export interface UpdateVehicleInput {

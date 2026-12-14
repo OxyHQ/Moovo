@@ -270,7 +270,14 @@ describe('the deploy can apply migrations', () => {
     // setting it on another step leaves the suite skipping while the workflow
     // still mentions both variables — which is why this is found by the step
     // that RUNS the suite rather than by a grep over the file.
-    const TEST_COMMAND = 'bun run --filter @moovo/backend test';
+    //
+    // CI runs the root `test` script, so the step is found by that command and
+    // the script must still run the backend suite: a root `test` that dropped
+    // it would leave the env armed over a step that never runs the suites.
+    const TEST_COMMAND = 'bun run test';
+    const rootScripts = (JSON.parse(read('package.json')) as { scripts: Record<string, string> })
+      .scripts;
+    expect(rootScripts.test.split(' && ')).toContain('bun run --filter @moovo/backend test');
     const testStepIndex = steps.findIndex((step) => (step.run ?? '').trim() === TEST_COMMAND);
     expect(testStepIndex).toBeGreaterThan(-1);
     const testStepEnv = steps[testStepIndex].env ?? {};

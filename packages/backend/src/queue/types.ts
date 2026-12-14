@@ -45,9 +45,7 @@ export interface DispatchWaveJob {
 
 /** Job names enqueued onto the events queue. */
 export type MarketplaceEventJobName =
-  | 'recompute-aggregates'
-  | 'order-event-notification'
-  | 'low-inventory-alert';
+  'recompute-aggregates' | 'order-event-notification' | 'low-inventory-alert';
 
 /** Job names enqueued onto the maintenance (repeatable) queue. */
 export type MaintenanceJobName = 'expire-reservations' | 'recompute-aggregates-sweep';
@@ -60,9 +58,7 @@ export type MoovoMaintenanceJobName = 'expire-offers';
 
 /** Union of every event-queue job payload. */
 export type MarketplaceEventJobData =
-  | RecomputeAggregatesJob
-  | OrderEventNotificationJob
-  | LowInventoryAlertJob;
+  RecomputeAggregatesJob | OrderEventNotificationJob | LowInventoryAlertJob;
 
 /** Union of every maintenance-queue job payload. */
 export type MaintenanceJobData = ExpireReservationsJob | RecomputeAggregatesJob;

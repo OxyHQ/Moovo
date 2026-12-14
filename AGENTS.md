@@ -4,15 +4,24 @@ Moovo is Oxy's courier and transport platform: packages, food and moves, fulfill
 
 ## Commands
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
+`check` needs the compose Postgres (`docker compose -f docker-compose.postgres.yml up -d --wait postgres`) and CI's `TEST_DATABASE_URL` and `MOOVO_ENTRYPOINT_DATABASE_URL` (see `ci.yml`).
+
 ```bash
 bun install                  # postinstall builds shared-types and contracts
 bun run dev                  # all workspaces; also dev:frontend, dev:backend, dev:courier, dev:hub, dev:tracker
 bun run build                # shared-types, backend, frontend
-bun run lint                 # Biome (lint:fix and format to write)
+bun run lint:fix             # Biome's fixes and formatting
 bun run doctor:oxy           # Oxy dependency gate
 bun run i18n:check           # translation gate
-bun run test:worker          # asset worker
-bun run --filter @moovo/backend test   # vitest; also test:bun
+bun run test:worker          # asset worker (not in CI)
 bun run check:api-entrypoints
 ```
 
@@ -31,7 +40,7 @@ bun run check:api-entrypoints
 - Tracker work follows the invariants in [tracker rules](docs/agent-rules/tracker.md). Why: several fail silently (cost multiplication, inert SEO head).
 - Reports go through CrowdSource: [moderation rules](docs/agent-rules/crowdsource-moderation.md).
 - Open Postgres-port decisions with owners: [open decisions](docs/agent-rules/open-decisions-the-postgres-port-left-with-owners.md).
-- Formatting and lint are Biome (`biome.json`); a version is read from `package.json`, never written in docs.
+- Formatting and lint are Biome (`biome.jsonc`); a version is read from `package.json`, never written in docs.
 
 ## Boundaries
 
@@ -41,9 +50,9 @@ bun run check:api-entrypoints
 
 ## Testing
 
-- Backend change: `bun run --filter @moovo/backend test`, then `bun run lint`.
+- Backend change: `bun run --filter @moovo/backend test` (vitest; also `test:bun`), then `bun run lint`.
 - Contracts, shared-types or entrypoint change: `bun run check:api-entrypoints`.
-- Done means lint, `doctor:oxy` and `i18n:check` pass and the relevant tests are green in CI.
+- Done means `bun run check` passes, or lint, `doctor:oxy` and `i18n:check` pass and the relevant tests are green in CI.
 
 ## PR and commit rules
 

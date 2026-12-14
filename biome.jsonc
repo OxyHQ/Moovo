@@ -1,0 +1,38 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@oxy.so/doctor/biome"],
+  // Only Moovo's exceptions below; everything else is the shared base.
+  "files": {
+    // Appended to the base's list (Biome 2.6 concatenates `files.includes`).
+    "includes": [
+      // Audit evidence: records bind source and logs by hash, so they stay byte-identical.
+      "!docs/audits",
+      // drizzle-kit's generated snapshots (this repo's migrations folder is not `drizzle/`).
+      "!packages/backend/src/db/migrations/meta"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "correctness": {
+        // New in Biome 2.6; baselined at the bump, tighten in a follow-up
+        "noReactNativeRawText": "warn"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/frontend/**",
+        "packages/courier-app/**",
+        "packages/fleet-dashboard/**",
+        "packages/tracker-app/**"
+      ],
+      "plugins": ["./biome-plugins/expo-env-vars.grit"]
+    }
+  ]
+}
