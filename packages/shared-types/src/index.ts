@@ -72,3 +72,6 @@ export * from './tracking';
 // Moderation DTOs (ReportedType, ReportCategory, ModerationLocalStatus, …) — the
 // report surface Moovo exposes and the status axes a report carries.
 export * from './moderation';
+
+// Crawler policy (robots.txt) shared by the API and the web apps.
+export * from './robots';
