@@ -48,6 +48,8 @@
       [
         "expo-location",
         {
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
           "locationWhenInUsePermission": "Moovo Go uses your location to navigate to pickups and drop-offs and to share your live position during a delivery."
         }
       ],
