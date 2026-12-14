@@ -3,6 +3,8 @@
  * in use. It declares NO background location: not on Android
  * (`ACCESS_BACKGROUND_LOCATION`), not on iOS (`UIBackgroundModes: location`), and
  * `lib/hooks/use-location-pings.ts` only ever asks for foreground permission.
+ * The Info.plist carries no `NSLocationAlways*` usage strings either: the expo-location
+ * plugin writes generic defaults for them unless its options are set to `false`.
  * This was a legal decision, and a store-review one: a background declaration
  * needs its own justification and review in Google Play and App Store Connect.
  *
@@ -87,6 +89,12 @@ describe('Moovo Go declares no background location', () => {
 
   test('iOS UIBackgroundModes does not include location', () => {
     expect(infoPlist.UIBackgroundModes ?? []).not.toContain('location');
+  });
+
+  test('iOS Info.plist declares no NSLocationAlways* usage strings', () => {
+    // expo-location writes generic defaults for both keys unless the plugin option is `false`.
+    expect(infoPlist).not.toHaveProperty('NSLocationAlwaysUsageDescription');
+    expect(infoPlist).not.toHaveProperty('NSLocationAlwaysAndWhenInUseUsageDescription');
   });
 
   test('no background-location wording in the iOS usage strings', () => {
