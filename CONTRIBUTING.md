@@ -59,12 +59,10 @@ bun run --filter @moovo/backend test
 
 Vitest. Place test files next to the source as `*.test.ts`. `packages/backend` is the only package with a suite today.
 
-CI runs the following on every pull request, and each line runs locally as written:
+CI runs the following on every pull request, and each line runs locally as written (`bun run check` is the gate's checks together; it needs the compose Postgres, see `ci.yml`):
 
 ```bash
-bunx biome ci .
-bun run --filter @moovo/backend typecheck
-bun run --filter @moovo/backend test
+bun run check
 bun run build:backend
 bun run build:frontend
 ```

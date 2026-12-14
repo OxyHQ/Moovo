@@ -18,7 +18,7 @@
   together. The image's `node` is a symlink to bun, so never write `node` in a
   command against it. The task definition (oxy-infra `app-moovo.tf`) sets no
   command, so the image's CMD is what runs. CI guards it three ways:
-  `bun run --filter @moovo/backend test:bun` (the unit suite under Bun),
+  `bun run test` (it ends with the backend's `test:bun`, the unit suite under Bun),
   `bun run check:api-entrypoints` (the built artefacts under bun: every failure
   exits non-zero, a real boot and SIGTERM exit 0) and the `API image smoke`
   job (`.github/scripts/smoke-api-image.sh`: the real image against Postgres,
@@ -42,13 +42,14 @@
 - CI (`.github/workflows/ci.yml`) runs lint, tests (vitest and, for the unit
   suite, Bun), the API entrypoint check, the API image smoke, the API build and
   the app build on every push and PR.
-- **Biome** (root `biome.json`, version pinned in the root `package.json`)
+- **Biome** (root `biome.jsonc`, version pinned in the root `package.json`)
   formats and lints the whole repo; there is no ESLint or Prettier. `bun run
-  lint` is `biome check .`, CI runs `bunx biome ci .` in its own ungated job.
-  Every rule runs at the recommended preset's level; there is no warning
-  baseline, and `biome ci .` reports zero warnings and zero infos. A
+  lint` is `biome check .`, and CI runs it in its own ungated job. The config
+  extends the shared Oxy base (`@oxy.so/doctor/biome`). Every rule runs at the
+  recommended preset's level except `noReactNativeRawText`, new in Biome 2.6
+  and baselined to a warning at the bump until a follow-up fixes its sites. A
   justified exception is a single-line `biome-ignore` with its reason on the
-  line it covers, never a rule lowered in `biome.json`. `biome-plugins/expo-env-vars.grit` (scoped to the four Expo
+  line it covers, never another rule lowered in `biome.jsonc`. `biome-plugins/expo-env-vars.grit` (scoped to the four Expo
   apps) refuses computed `process.env[...]` reads and destructuring of
   `process.env`, by declaration (`const`/`let`/`var`) or by assignment
   (`({ A } = process.env)`), because Metro inlines only static `process.env.EXPO_PUBLIC_*`

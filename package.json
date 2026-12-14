@@ -7,7 +7,7 @@
   "workspaces": [
     "packages/*"
   ],
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "prepare": "node scripts/install-git-hooks.mjs || true",
     "verify": "bun scripts/pre-push.mjs --all",
@@ -29,6 +29,11 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
+    "typecheck": "bun run build:sdk && bun run --filter @oxy.so/moovo-contracts typecheck && bun run --filter @oxy.so/moovo-sdk typecheck && bun run --filter @moovo/backend typecheck",
+    "test": "bun run build:sdk && bun run --filter @oxy.so/moovo-sdk test && bun run --filter @moovo/backend test && bun run --filter @moovo/backend test:bun",
+    "check": "bun run validate:transport-openapi && bun run lint && bun run validate:reviewed-image && bun run doctor:oxy && bun run i18n:check && bun run typecheck && bun run --cwd packages/backend db:check-locks && bun run test && bun run check:api-entrypoints",
+    "validate:transport-openapi": "bun scripts/transport-openapi.mjs",
+    "validate:reviewed-image": "python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py && python3 -B .github/scripts/reviewed-image.py check",
     "doctor:oxy": "oxy-doctor --ci",
     "i18n:check": "oxy-doctor-i18n --ci",
     "android": "bun run --filter @moovo/frontend android",
@@ -49,8 +54,8 @@
   ],
   "author": "",
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@oxy.so/doctor": "1.10.1",
+    "@biomejs/biome": "2.6.11",
+    "@oxy.so/doctor": "1.11.0",
     "postgres": "^3.4.9",
     "typescript": "^5.9.3"
   },
