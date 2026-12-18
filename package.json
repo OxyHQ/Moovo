@@ -78,7 +78,7 @@
     "@oxy.so/bloom": "24.5.0",
     "@oxy.so/contracts": "7.28.0",
     "@oxy.so/core": "7.89.0",
-    "@oxy.so/services": "15.4.0",
+    "@oxy.so/services": "17.3.0",
     "socket.io-client": "^4.8.3"
   }
 }
