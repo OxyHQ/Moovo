@@ -25,6 +25,9 @@
     "emptyTitle": "Moovo llegará pronto",
     "emptySubtitle": "Compra y vende artículos nuevos y de segunda mano — los anuncios aparecerán aquí."
   },
+  "footer": {
+    "builtByOxy": "Creado por Oxy"
+  },
   "nav": {
     "home": "Inicio",
     "settings": "Ajustes"

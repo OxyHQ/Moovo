@@ -81,6 +81,43 @@ describe('home', () => {
   });
 });
 
+describe('ecosystem links', () => {
+  const anchors = (html) => [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
+  const anchorTo = (html, href) =>
+    anchors(html).filter((anchor) => anchor.includes(`href="${href}"`));
+
+  test('the served home HTML has followable anchors to Mention and Oxy, each once', async () => {
+    const { body } = await get('/');
+    const mention = anchorTo(body, 'https://mention.org/');
+    const oxy = anchorTo(body, 'https://oxy.so/');
+    expect(mention).toEqual(['<a href="https://mention.org/">Mention</a>']);
+    expect(oxy).toEqual(['<a href="https://oxy.so/">Built by Oxy</a>']);
+    for (const anchor of [...mention, ...oxy]) expect(anchor).not.toMatch(/nofollow/i);
+    expect(body).not.toMatch(/nofollow/i);
+  });
+
+  test('the anchors sit in the visible landing markup, not only the head', async () => {
+    const { body } = await get('/');
+    const landing = body.match(/<main id="landing">[\s\S]*<\/main>/)[0];
+    expect(anchorTo(landing, 'https://mention.org/')).toHaveLength(1);
+    expect(anchorTo(landing, 'https://oxy.so/')).toHaveLength(1);
+  });
+
+  test('the hydrated footer links the same URLs, with a label every locale translates', () => {
+    const footer = readFileSync(join(import.meta.dir, '../components/shell/Footer.tsx'), 'utf8');
+    expect(footer).toContain('href={MENTION_URL}');
+    expect(footer).toContain('href={OXY_URL}');
+    expect(footer).toContain("i18n.t('footer.builtByOxy')");
+    expect(footer).not.toMatch(/nofollow/i);
+
+    const locales = join(import.meta.dir, '../lib/i18n/locales');
+    const en = JSON.parse(readFileSync(join(locales, 'en.json'), 'utf8'));
+    const es = JSON.parse(readFileSync(join(locales, 'es.json'), 'utf8'));
+    expect(en.footer.builtByOxy).toBe('Built by Oxy');
+    expect(es.footer.builtByOxy).toBe('Creado por Oxy');
+  });
+});
+
 describe('routes', () => {
   test.each([
     '/send',
