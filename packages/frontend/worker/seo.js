@@ -2,6 +2,7 @@
  * What the HTML says before the app mounts. The export is a single `index.html`
  * for every screen, so the head, and on `/` the body, are decided here.
  */
+import { MENTION_LABEL, MENTION_URL, OXY_LABEL, OXY_URL } from '../lib/seo/ecosystem';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo/home';
 import { readAppRoutePatterns } from './route-manifest' with { type: 'macro' };
 
@@ -86,6 +87,9 @@ const HOME_BODY = `
     <p>There is no separate Moovo account: you sign in with your Oxy account to send something and to see your deliveries.</p>
     <h2>Couriers and fleets</h2>
     <p><a href="https://go.moovo.now/">Moovo Go</a> is the app couriers carry, with job offers, vehicles, pickup and dropoff. <a href="https://hub.moovo.now/">Moovo Hub</a> is where a fleet dispatches and watches its deliveries.</p>
+    <footer>
+      <p><a href="${MENTION_URL}">${MENTION_LABEL}</a> · <a href="${OXY_URL}">${OXY_LABEL}</a></p>
+    </footer>
   </div>
 </main>`;
 

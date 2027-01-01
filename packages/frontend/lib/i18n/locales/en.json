@@ -25,6 +25,9 @@
     "emptyTitle": "Moovo is coming soon",
     "emptySubtitle": "Buy and sell new and secondhand items — listings will appear here."
   },
+  "footer": {
+    "builtByOxy": "Built by Oxy"
+  },
   "nav": {
     "home": "Home",
     "settings": "Settings"
