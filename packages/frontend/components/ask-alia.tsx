@@ -6,11 +6,11 @@ import { useAuth } from '@oxy.so/services/ui/client';
 import i18n from '@/lib/i18n';
 
 /**
- * The "Ask Alia" button and the chat sheet it opens.
+ * The "Ask Gemies" button and the chat sheet it opens.
  *
  * Moovo's home is public, so the button is always there; pressing it signed out
  * opens the in-app Oxy sign-in dialog rather than a sheet that could not call
- * Alia. The sheet itself is mounted only once the session can use the private
+ * Gemies. The sheet itself is mounted only once the session can use the private
  * API.
  */
 export function AskAlia() {
