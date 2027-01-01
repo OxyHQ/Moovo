@@ -149,7 +149,7 @@
     "appName": "Moovo"
   },
   "alia": {
-    "ask": "Ask Alia",
+    "ask": "Ask Gemies",
     "clientContext": "The person is using Moovo, a courier and transport app where they send packages, food and moves, get quotes from couriers and providers, and track their deliveries. They are on the home screen, which shows the send options and their recent deliveries.",
     "suggestion": {
       "send": "How do I send a package?",
