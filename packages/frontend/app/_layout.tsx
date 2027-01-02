@@ -3,7 +3,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect } from 'react';
 import { OxyProvider, useAccountColor, useOxy } from '@oxy.so/services/ui/client';
 import { BloomProvider } from '@oxy.so/bloom/provider';
-import { avatarCatalog } from '@moovo/app-shell/lib/avatarCatalog';
 import { useTheme } from '@oxy.so/bloom/theme';
 import { expoRouterScrollAdapter } from '@oxy.so/bloom/scroll/expo-router';
 import { ImageResolverProvider } from '@oxy.so/bloom/image-resolver';
@@ -14,6 +13,7 @@ import { ErrorBoundary as BloomErrorBoundary } from '@oxy.so/bloom/error-boundar
 import { AppSplash } from '@moovo/app-shell/components/AppSplash';
 import { setOxyServices } from '@moovo/app-shell/lib/api/client';
 import { OXY_CLIENT_ID } from '@moovo/app-shell/lib/config';
+import { avatarCatalog } from '@/lib/avatarCatalog';
 import { BLOOM_THEME_PERSIST_KEY, BLOOM_THEME_STORAGE } from '@/lib/themePersistence';
 import 'react-native-reanimated';
 import '../global.css';
