@@ -69,17 +69,17 @@
     "markdown-it": "12.3.2",
     "lightningcss-linux-x64-gnu": "1.30.1",
     "lightningcss-linux-x64-musl": "1.30.1",
-    "@oxy.so/bloom": "24.5.0",
-    "@oxy.so/contracts": "7.28.0",
-    "@oxy.so/core": "7.89.0",
+    "@oxy.so/bloom": "24.12.1",
+    "@oxy.so/contracts": "7.34.0",
+    "@oxy.so/core": "7.98.0",
     "@oxy.so/services": "14.24.3",
-    "@oxy.so/protocol": "1.11.1"
+    "@oxy.so/protocol": "1.11.2"
   },
   "dependencies": {
-    "@oxy.so/bloom": "24.5.0",
-    "@oxy.so/contracts": "7.31.0",
-    "@oxy.so/core": "7.94.0",
-    "@oxy.so/services": "17.4.1",
+    "@oxy.so/bloom": "24.12.1",
+    "@oxy.so/contracts": "7.34.0",
+    "@oxy.so/core": "7.98.0",
+    "@oxy.so/services": "18.1.4",
     "socket.io-client": "^4.8.3"
   }
 }
